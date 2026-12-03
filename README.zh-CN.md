@@ -6,7 +6,7 @@
 
 给 DeepSeek Harness 的自托管控件（俗称「破甲」插件）· 74 条宿主补丁 · 状态自检 · 左侧栏整页设置
 
-当前版本 **1.10.0** · 适配 **DSH Desktop 0.2.2-rc.5**（0.2.2-rc.1 / rc.2 / rc.3 / rc.4 / 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 同样通过）
+当前版本 **1.10.1** · 适配 **DSH Desktop 0.2.2-rc.5**（0.2.2-rc.1 / rc.2 / rc.3 / rc.4 / 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 同样通过）
 
 </div>
 
@@ -103,7 +103,7 @@ git merge upstream/master                  # 冲突集中在被删模块时，�
 
 | 组件 | 值 |
 | --- | --- |
-| 插件 | `dsh-purge-community` 1.10.0 |
+| 插件 | `dsh-purge-community` 1.10.1 |
 | 已验证宿主 | DSH 0.2.2-rc.5（本机）、0.2.2-rc.1 / rc.2 / rc.3 / rc.4、0.2.1-rc.1 / rc.2 / rc.3 / rc.5 |
 | 清单声明 | `dsh.compatibility.dsh = ">=0.2.1-rc.1 <0.3.0"` |
 | Node | ≥18（桌面版自带运行时即可） |

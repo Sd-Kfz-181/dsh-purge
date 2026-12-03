@@ -1,3 +1,13 @@
+# 1.10.1
+
+**界面结构第三批：信息密度**（同一屏能读更多，且列对齐后不用来回找）：
+
+- **补丁组头改四列网格**：`展开箭头 | 名称 | 已应用/应有 | 状态胶囊`，`grid-template-columns: 12px minmax(0,1fr) auto minmax(88px,auto)`。此前是 flex + `space-between`，不同组名长短不一时计数与胶囊会左右乱跳。窄屏（容器 < 420px）退成三列、胶囊独占一行。
+- **数字列等宽**：组头计数、状态胶囊（`min-width: 24px` 居中）、明细表 `#` 列（定宽 56px）统一 `tabular-nums`；胶囊字号落到 `--dshpp-fs-xs`。
+- **明细表字号**：`0.86em` → `--dshpp-fs-md`，与正文同档，不再随父级字号漂移。
+- **表单控件统一**：`input`（排除 checkbox/radio）与 `select` 固定 `--dshpp-ctl-h`（32px）、圆角 `--dshpp-radius-ctl`、字号 `--dshpp-fs-md`；`textarea` 最小高度 72px、同圆角同字号；三者共用 `focus-visible` 描边。此前完全吃宿主默认，同页不同控件高度各异。
+- 验证：`test:ui` PASS、`check:client` PASS（根 313,561 / 面板 313,559 字节）、`check:docs` ✓ 1.10.1；CSS 括号平衡、令牌无缺失引用。
+
 # 1.10.0
 
 **界面结构第二批（沿用 OpenCode Go 的壳层思路：壳固定、内容滚动）**：
