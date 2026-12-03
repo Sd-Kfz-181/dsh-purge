@@ -1,3 +1,15 @@
+# 1.9.0
+
+**界面重做（不改功能与配置语义）**：色板、刻度、间距统一成一套，参照 `dsh-opencode-go` 的做法——插件自己维护 token，只把背景/边框/正文交给宿主主题。
+
+- **一套显式色板，深浅各一份**。此前面板里并存三套调色：`--dshpp-*`（混入宿主 brand）、`--pg-*`（固定蓝/绿）、`--dshpp-solid-*`（实心按钮绿）。brand 在宿主里是**单色**（浅色近黑、深色近白），凡是用它当强调色的控件在深色下都会变成白底白字——1.8.2 修的开关就是其中一例。现在统一为 `--dshpp-accent` / `-soft` / `-on-accent` / `ok|warn|bad`(+`-soft`) / `primary` / `danger-solid`，浅色一套、`body[data-ds-dark-theme]` 下换成深色一套；`--pg-*` 与 `--dshpp-solid-*` 全部下线。
+- **刻度成体系**：圆角 `--dshpp-radius-sm|ctl|card|pill`、焦点 `--dshpp-focus`、字号 `--dshpp-fs-xs|sm|md|lg|xl`、节奏 `--dshpp-gap`、数字字体 `--dshpp-num`。页面里散落的 29 处固定字号、29 处圆角/焦点宽度改为引用 token。
+- **数字对齐**：健康度大数字、四格指标、检查值、过滤计数、折叠行摘要统一 `tabular-nums`，数值刷新时不再左右跳。
+- **滚动容器收敛**：页面自己滚动并 `overscroll-behavior: contain` + `scrollbar-gutter: stable`，切页签时内容不再横向抖动。
+- **清理死代码**：删掉认证/环境闸门遗留样式 158 行（对应组件在 1.8.0 已移除），并把历史 `.dshpp-native` 表面的色板块收敛为只保留布局、颜色继承共享色板。产物 309,568 → 308,643 字节。
+- 主按钮改为实心强调色 + `on-accent` 文字（原先固定实心绿），强调色、开关、选中态现在是同一色相；危险按钮保持独立红。
+- 验证：`npm test` 777 用例 / 727 通过 / 12 失败（与 1.8.2 相同的环境性失败）、`test:ui` PASS、`check:client` PASS、`check:docs` ✓；CSS 括号平衡、41 个 token 全部有定义、无 `--pg-*` / `--dshpp-solid*` 残留。
+
 # 1.8.2
 
 - **修复：深色模式下「提示词」页的开关看不清**。那一页的开关是裸 `input[type=checkbox][role=switch]`，选中态背景取 `--dshpp-accent`（= 宿主的 `--dsw-alias-brand-primary`）。宿主把这个 brand 定义成**单色**：浅色主题近黑、深色主题近白，于是深色下渲染成「白底 + 白滑块」，看起来就是一整块白、分不出开/关。
