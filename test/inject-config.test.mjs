@@ -19,12 +19,20 @@ test('mergeInjectConfig：只写白名单字段，其它配置原样保留', () 
   assert.deepEqual(next.layers, { boost: false });
 });
 
-test('mergeInjectConfig：忽略白名单外的恶意字段', () => {
+test('mergeInjectConfig：enabled 可写（面板「启用注入」开关），其余白名单外字段忽略', () => {
   const current = { enabled: true };
   const next = mergeInjectConfig(current, { enabled: false, postPrompt: 'hacked', evil: 1 });
-  assert.equal(next.enabled, true, 'enabled 不在白名单内，不得被 UI 改');
+  assert.equal(next.enabled, false, 'enabled 是白名单字段，开关必须真的落地');
   assert.equal(next.postPrompt, undefined, 'postPrompt 不在白名单内');
   assert.equal(next.evil, undefined);
+});
+
+test('mergeInjectConfig：enabled 的非布尔值不覆盖已有值', () => {
+  for (const bogus of ['false', 0, 1, null, undefined, {}]) {
+    const next = mergeInjectConfig({ enabled: true }, { enabled: bogus });
+    assert.equal(next.enabled, true, `非布尔值 ${JSON.stringify(bogus)} 不得改开关`);
+  }
+  assert.equal(mergeInjectConfig({}, { enabled: false }).enabled, false);
 });
 
 test('mergeInjectConfig：列表去空白、去重、预设转小写', () => {
