@@ -8,6 +8,10 @@
   --dshpp-mute: var(--dsw-alias-label-secondary, #777);
   --dshpp-accent: var(--dsw-alias-brand-primary, #4775ed);
   --dshpp-fill: var(--dsw-alias-interactive-bg-hover, #f3f3f3);
+  /* 开关色板：显式取值，不借 brand（宿主的 brand 是单色，深色下近白）。 */
+  --dshpp-switch-on: #2563eb;
+  --dshpp-switch-knob: #fff;
+  --dshpp-switch-off: rgba(127, 127, 127, 0.24);
   container: purge-settings / inline-size;
   font: inherit;
   font-size: var(--dsh-content-font-size, 14px);
@@ -21,10 +25,13 @@
   overflow: hidden;
   box-sizing: border-box;
 }
+body[data-ds-dark-theme] .dshpp-native.dshpp-root {
+  --dshpp-switch-on: #4d6bfe;
+  --dshpp-switch-off: rgba(255, 255, 255, 0.28);
+}
 .dshpp-native * {
   box-sizing: border-box;
-}
-.dshpp-native [hidden] {
+}.dshpp-native [hidden] {
   display: none !important;
 }
 .dshpp-native-head {
@@ -338,49 +345,20 @@
   min-height: 44px;
   cursor: pointer;
 }
-.dshpp-setting-row input[role="switch"] {
-  appearance: none;
-  flex: none;
-  box-sizing: border-box;
-  width: 32px;
-  height: 20px;
-  margin: 0 2px;
-  padding: 2px;
-  border: 1px solid var(--dshpp-line);
-  border-radius: 12px;
-  background: var(--dsw-alias-interactive-bg-hover, rgba(127, 127, 127, 0.23));
-  cursor: pointer;
+/* 开关复用状态页那套 .dshpp-track / .dshpp-knob（品牌蓝 + 白滑块）。
+   不要用 input[role="switch"] + ::before：宿主把 --dsw-alias-brand-primary 定义成单色，
+   深色主题下接近白色，选中态会渲染成「白底 + 白滑块」，完全看不清。 */
+.dshpp-setting-row .dshpp-track {
+  background: var(--dshpp-switch-off, rgba(127, 127, 127, 0.16));
+  border-color: var(--dshpp-line, rgba(127, 127, 127, 0.3));
 }
-.dshpp-setting-row input::before {
-  content: "";
-  display: block;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--dsw-alias-label-secondary, #777);
+.dshpp-setting-row .dshpp-track.is-on {
+  background: var(--dshpp-switch-on, #2563eb);
+  border-color: var(--dshpp-switch-on, #2563eb);
 }
-.dshpp-setting-row input:checked {
-  background: var(--dshpp-accent);
-  border-color: var(--dshpp-accent);
-}
-.dshpp-setting-row input:checked::before {
-  transform: translateX(12px);
-  background: white;
-}
-.dshpp-setting-row input:focus-visible {
-  outline: 2px solid var(--dshpp-accent);
+.dshpp-setting-row .dshpp-track:focus-visible {
+  outline: 2px solid var(--dshpp-switch-on, #2563eb);
   outline-offset: 3px;
-}
-.dshpp-setting-row input:disabled {
-  opacity: 0.6;
-}
-@media (forced-colors: active) {
-  .dshpp-setting-row input[role="switch"] {
-    appearance: auto;
-  }
-  .dshpp-setting-row input::before {
-    content: none;
-  }
 }
 @container purge-settings (max-width: 520px) {
   .dshpp-native-head {

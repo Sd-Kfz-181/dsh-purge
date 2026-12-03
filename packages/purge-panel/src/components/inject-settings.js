@@ -39,6 +39,34 @@ function applyConfig(cfg, setters) {
 }
 
 /**
+ * 一行「标题 + 开关」。
+ *
+ * 不用裸 checkbox：宿主把 `--dsw-alias-brand-primary` 定义成单色（深色主题下近白），
+ * 用 brand 色画选中态会得到「白底 + 白滑块」，深色模式下完全看不清。
+ * 这里复用状态页那套 `.dshpp-track` / `.dshpp-knob`（品牌蓝 + 白滑块），两处外观一致。
+ */
+function RowSwitch({ label, checked, disabled, onChange }) {
+  return h(
+    "div",
+    { className: "dshpp-setting-row" },
+    h("span", null, label),
+    h(
+      "button",
+      {
+        type: "button",
+        className: "dshpp-track" + (checked ? " is-on" : ""),
+        role: "switch",
+        "aria-checked": checked ? "true" : "false",
+        "aria-label": label,
+        disabled,
+        onClick: () => onChange(!checked),
+      },
+      h("span", { className: "dshpp-knob" }),
+    ),
+  );
+}
+
+/**
  * 注入层设置。
  *
  * 写盘走宿主 configEditor（官方 Loader 路径），不做任何手写文件的后备方案。
@@ -127,18 +155,12 @@ export function InjectSettings() {
     h("h3", null, t("inject.title")),
     h("p", { style: { opacity: 0.8, margin: "0 0 10px" } }, t("inject.desc")),
 
-    h(
-      "label",
-      { className: "dshpp-setting-row" },
-      t("inject.enabled"),
-      h("input", {
-        type: "checkbox",
-        role: "switch",
-        checked: enabled,
-        disabled,
-        onChange: (e) => save({ enabled: e.target.checked }),
-      }),
-    ),
+    h(RowSwitch, {
+      label: t("inject.enabled"),
+      checked: enabled,
+      disabled,
+      onChange: (next) => save({ enabled: next }),
+    }),
 
     h("h4", { style: { margin: "14px 0 6px" } }, t("inject.layers")),
     h(
@@ -147,18 +169,13 @@ export function InjectSettings() {
       layered ? t("inject.layersHint") : t("inject.layersUnset"),
     ),
     ...LAYERS.map((layer) =>
-      h(
-        "label",
-        { className: "dshpp-setting-row", key: layer },
-        t("inject.layer." + layer),
-        h("input", {
-          type: "checkbox",
-          role: "switch",
-          checked: layers[layer],
-          disabled,
-          onChange: (e) => save({ layers: { [layer]: e.target.checked } }),
-        }),
-      ),
+      h(RowSwitch, {
+        key: layer,
+        label: t("inject.layer." + layer),
+        checked: layers[layer],
+        disabled,
+        onChange: (next) => save({ layers: { [layer]: next } }),
+      }),
     ),
 
     h("h4", { style: { margin: "14px 0 6px" } }, t("inject.presets")),

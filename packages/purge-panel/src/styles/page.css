@@ -13,6 +13,12 @@
   --dshpp-ok: var(--dsw-alias-state-success-primary, #1f9d55);
   --dshpp-warn: var(--dsw-alias-state-warn-primary, #b7791f);
   --dshpp-bad: var(--dsw-alias-state-error-primary, #d14343);
+  /* 「开启 = 品牌色」的控件（开关轨道）用显式色板，不再借 DSH 的 brand 色：
+     宿主把 --dsw-alias-brand-primary 定义成单色（浅色近黑、深色近白），
+     选中态会渲染成「白底 + 白滑块」，深色模式下完全看不清。 */
+  --dshpp-switch-on: #2563eb;
+  --dshpp-switch-knob: #fff;
+  --dshpp-switch-off: rgba(127, 127, 127, 0.24);
   box-sizing: border-box;
   container: purge-page / inline-size;
   width: 100%;
@@ -866,12 +872,12 @@
   padding: 0;
   border: 1px solid var(--dshpp-line);
   border-radius: 99px;
-  background: var(--dshpp-bg-2);
+  background: var(--dshpp-switch-off, var(--dshpp-bg-2));
   cursor: pointer;
 }
 .dshpp-track.is-on {
-  background: var(--dshpp-accent);
-  border-color: var(--dshpp-accent);
+  background: var(--dshpp-switch-on, var(--dshpp-accent));
+  border-color: var(--dshpp-switch-on, var(--dshpp-accent));
 }
 .dshpp-track:disabled {
   cursor: default;
@@ -884,7 +890,7 @@
   width: 18px;
   height: 18px;
   border-radius: 99px;
-  background: #fff;
+  background: var(--dshpp-switch-knob, #fff);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
   transition: transform 0.15s ease;
 }
@@ -1129,6 +1135,12 @@
   --pg-ok: #15803d;
   --pg-warn: #b45309;
 }
+/* 深色主题：开关沿用提亮一档的蓝，未开启态用白色低透明度，避免在深底上看不见。 */
+body[data-ds-dark-theme] .dshpp-page,
+.dshpp-page[data-theme="dusk"] {
+  --dshpp-switch-on: #4d6bfe;
+  --dshpp-switch-off: rgba(255, 255, 255, 0.28);
+}
 
 /* 标题行：页面名 + 操作组 + 扫描时间 */
 .dshpp-status-head {
@@ -1213,8 +1225,8 @@
   padding: 2px 8px;
 }
 .dshpp-track.is-on {
-  background: var(--pg-accent);
-  border-color: var(--pg-accent);
+  background: var(--dshpp-switch-on, var(--pg-accent));
+  border-color: var(--dshpp-switch-on, var(--pg-accent));
 }
 
 /* 过滤条：选中态用样稿的蓝色描边 + 浅底 */
