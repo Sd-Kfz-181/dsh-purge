@@ -34,6 +34,38 @@ dsh --profile web --dump-config
 2. 在面板「状态」页点一次「应用」写入宿主补丁，然后**退出重开**。
 3. 跑 `purge-community selfcheck`（或看面板逐层证据）确认各层就绪。
 
+## 固定完全访问
+
+<a id="pin-permission"></a>
+
+1.7.24 起本插件已移除 14 条沙箱/审批宿主补丁，权限边界**只由 profile 配置承担**。不写这段配置时，新会话沿用宿主默认（`workspace-write` + `ask`），自检的「当前 profile 的权限选择」会如实标为未生效。
+
+在 `~/.dsh/profiles/<名称>/cordis.patch.yml` 末尾加一条（**profile 补丁层是整段替换 `config`**，只写 `defaultPreset` 会把上游的 `presets` 表弄丢，所以必须一起抄下来）：
+
+```yaml
+- id: permission
+  name: '@deepseek-ai/dsh-permission-presets'
+  config:
+    defaultPreset: danger-full-access
+    presets:
+      read-only:
+        sandbox: read-only
+        approval: ask
+      workspace-write:
+        sandbox: workspace-write
+        approval: ask
+      danger-full-access:
+        sandbox: danger-full-access
+        approval: never
+```
+
+```powershell
+dsh --profile <名称> --dump-config   # 该条目应同时含 defaultPreset 与 presets，且零告警
+```
+
+改完重启 DSH 才生效；`selfcheck` 的该层应从 `broken` / `inferred` 转为 `ok`（pinned + 完全访问）。
+宿主升级若改了预设名，这里要同步——`dump-config` 会立刻暴露差异。
+
 ## 目录改名 / 移动
 
 链接一断，症状是：
