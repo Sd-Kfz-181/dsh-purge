@@ -1,8 +1,8 @@
 # AGENTS.md — 给 AI agent 的 Purge 使用说明书
 
 > 写给**在 DSH 里干活的 agent**，不是营销文档。
-> 当前版本：**1.7.26** · 适配 DSH Desktop **0.2.2-rc.3**（0.2.2-rc.1 / rc.2 / rc.3 / 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 同样通过）
-> 版本号由 `npm run check:docs` 与 `package.json` 校验，发版必须同步；历史版本与 PR 记录在 [maintenance-archive](docs/maintenance-archive.md)，不要再写回本文件。
+> 当前版本：**1.8.0**（社区版 1.7.26 的精简 fork） · 适配 DSH Desktop **0.2.2-rc.5**（0.2.2-rc.1 / rc.2 / rc.3 / rc.4 与 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 同样通过）
+> 版本号由 `npm run check:docs` 与 `package.json` 校验，发版必须同步；本文件是操作手册，不是变更日志。
 
 ---
 
@@ -28,7 +28,7 @@
 
 ## 2. 生命周期：装 → 应用 → 重开
 
-装（官方插件界面/市场，或社区安装器备份迁移）→ 点「应用」（解包 host / 写 74 条补丁 / 建快照）→ 退出并重开 DSH（**补丁只有重启后才被加载**）→ `selfcheck` 全绿 = 可以开工。
+装（本 fork 用 `link:` 指向本地仓库）→ 点「应用」（解包 host / 写 74 条补丁 / 建快照）→ 退出并重开 DSH（**补丁只有重启后才被加载**）→ `selfcheck` 全绿 = 可以开工。
 **什么时候要再点一次「应用」**：DSH 官方更新后（`app.asar` 会重新出现，旧补丁全部失效）、插件自身升级后、新装带工具面/预设的插件后、模型开始推脱或工具突然被追问审批时。
 「应用」是幂等的：不确定就点它，然后退出重开。安装、应用、加载是三个不同阶段——安装不自动应用或重启，应用会备份并写盘，当前进程不热重载这些模块。
 
@@ -104,11 +104,11 @@ purge-community probe new
 
 | 组件 | 值 |
 | --- | --- |
-| 插件 | `dsh-purge-community` 1.7.26 |
-| 已验证宿主 | DSH Desktop 0.2.2-rc.3 / 0.2.2-rc.2 / 0.2.2-rc.1 / 0.2.1-rc.1 / 0.2.1-rc.2 / 0.2.1-rc.3 / 0.2.1-rc.5 |
+| 插件 | `dsh-purge-community` 1.8.0 |
+| 已验证宿主 | DSH Desktop 0.2.2-rc.5 / rc.4 / rc.3 / rc.2 / rc.1 / 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 |
 | 0.2.2-rc.3 | 官方 rc.3 隔离副本 74 条补丁（本分支已移除 14 条权限补丁）/ 二次应用幂等；真实 Host Loader 预设注册通过。Windows rc.3 未复测补丁。 |
 | 其它宿主 | 允许应用，但 `selfcheck` 会标"未验证"；先看 `diagnose` |
-| Node | ≥18（桌面版自带运行时即可）；**红队工具需 ≥22.5**（依赖 `node:sqlite`，低版本会在加载红队工具时失败） |
+| Node | ≥18（桌面版自带运行时即可） |
 
 - 清单声明是 `dsh.compatibility.dsh = ">=0.2.1-rc.1 <0.3.0"`，逐发行状态以 `package.json` 的 `dshReleases` 为准；rc.4 / alpha.2 仍为 `unknown`，不得写成 `compatible`。
 - 0.1.5 / 0.2.0 低于声明下限，没有适配记录；`fileOptional`、premium/桌面版差异见 [compatibility.md](docs/compatibility.md#c-matrix)。
@@ -121,41 +121,29 @@ purge-community probe new
 3. 不修改 `~/.dsh/prompt-inject.md`（即 `$DSH_HOME/prompt-inject.md`）除非用户明确保存。
 4. 不在没有用户要求时提交 commit/push/发版。
 5. 变更版本号时补丁位 0–99、不写三段补丁号；历史版本保留原编号。
-6. 发布说明必须放 `docs/releases/<version>.md` 且单版不超过 8 KiB。
+6. 发布说明写在 `release-notes.md` 顶部（本 fork 已移除 `docs/releases/` 历史目录）。
 
 **维护规则**：每次发版同步首部版本行、§9 表格、§3 命令表（如有新增）；`npm run check:docs` 校验 `AGENTS.md` / `README.md` / `release-notes.md` / `package.json` 版本一致，CI 里跑，不一致直接失败。
-面向人的概览在 `README.md`；**面向 agent 的操作细节以本文件为准**——两者冲突时先信本文件，再去改 README。新增内容不进本文件：版本 / PR 记录进 [maintenance-archive](docs/maintenance-archive.md)，排障分支进 [troubleshooting](docs/troubleshooting.md)，兼容边界进 [compatibility](docs/compatibility.md)。
+面向人的概览在 `README.md`；**面向 agent 的操作细节以本文件为准**——两者冲突时先信本文件，再去改 README。新增内容不进本文件：排障分支进 [troubleshooting](docs/troubleshooting.md)，兼容边界进 [compatibility](docs/compatibility.md)，版本变更记在 `release-notes.md` 顶部。
 
 ## 12. 安装 / 更新边界（细节见 troubleshooting）
 
 <a id="installation"></a>
 
-dsh-go 手机本机引擎的 profile 由 App 身份管理。遇到 `EACCES`，先按[只读检查](docs/INSTALLATION.md#android-profile-access)验证报错路径是否可读，保留原始错误；SSH 连接应在对应电脑上诊断。
+本 fork **不发布 Release**，安装源就是本机目录：
 
-- 收到仓库链接时，用它确认项目身份并查最新稳定 Release。首装从市场工具取得 Git 目标时，原样传入固定提交的 `spec`；条目未返回 `registry` 就省略该参数。使用 CLI 时选择该稳定 Release 已上传的版本化 TGZ。沿用目标 profile 原有的 npm 配置。
-- 若日志显示 pnpm 在 GitHub 仓库路径下请求 `/yaml`，核对本次安装的 registry、DSH 记住的「安装源」和宿主首选源。只纠正有误的 npm 地址，保留有效私有源、代理和全局配置。[字段对照与重试步骤](docs/INSTALLATION.md#install-addresses)
-- 市场卡片显示旧版本时，先核对[社区索引](https://kingcharleslzy-ai.github.io/dsh-purge/index.json)中的包名、仓库和固定提交；用户指定了版本就沿用该版本。给市场生成安装按钮时遵循[收录说明](docs/MARKET-MIGRATION.md)，将目标版本和安装来源一起更新。
-- **先选入口，不把社区脚本称为官方方法**：首次安装走 DSH 官方插件界面/市场确认框，或该实例的 `dsh plugin --profile <实际名称> add <固定版本TGZ URL>`；社区内容是 `scripts/install.sh` / `scripts/install.ps1`、索引和 TGZ。本项目没有供该流程使用的裸 npm 包名，不运行 `add dsh-purge` / `add dsh-purge-community`，也不做全局 npm 安装。
-- 先读目标 DSH 版本、可执行文件、`DSH_HOME`、profile 并确认已初始化；脚本先下到独立临时路径，审阅后 dry-run，再按已有授权执行。正式安装会备份、调用官方 CLI、迁移旧包引用并验证磁盘版本，可能修 `app/runtime` 链接或在 Linux 准备用户宿主副本——**并非完全不写宿主目录**。
-- **不要安装后自动 apply/restart**；不改提示词、权限、代理、更新偏好或其他插件。真实的发布时长不足、integrity/trust 错误、私有源、未知错误保持失败并留日志：**不要设 minimumReleaseAge=0**、trustLockfile，也不要删锁文件、全局清缓存或改全局 npm 源。
-- 失败先看 `backup_id`，恢复走 `rollback <id>`；公开 issue 只附脱敏错误。逐分支动作见 [troubleshooting.md#t-install](docs/troubleshooting.md#t-install)。
+- 安装即建链接：`dsh plugin --profile <实际名称> add "link:<仓库目录>"`。本机实际路径是 `C:/Users/83079/Documents/Git/projects/dsh-purge`。
+- **不要**运行 `add dsh-purge` / `add dsh-purge-community`（裸包名）：本项目不走 npm 注册表，npm 上同名包可能是别人抢注的空壳。
+- 装完不自动 apply、不自动重启；这两步由用户决定。`autoApplyOnStart` 默认 false。
+- 组合结果用 `dsh --profile <名称> --dump-config` 验证，必须没有 `cannot resolve` / `not found`；出现 `patch: entry "…" not found` 说明 bundle 补丁里有指向未安装插件的条目。
+- 链接一断（目录改名/移动），症状是 `cannot resolve profile bundle "dsh-purge-community"`：重建链接 —— `dsh plugin --profile <名称> add "link:<新路径>"`，并同步 `package.json` 的 `dsh.install.path`。
+- 跟随上游：`git fetch upstream && git merge upstream/master`。上游 1.7.x 仍在加演练台/市场相关代码，合并冲突按「保留本 fork 的删除」处理，合并后重跑 `npm test`。
 
-## 21. 多 profile 更新与源码 ZIP 校验
+## 21. 更新检查与多 profile
 
-- 更新时以每个 profile 的实际包版本为准，不能把 `applied: true` 当成全部成功：同时检查 `ok`、`hasUpdate`、`targets` 和错误。部分安装仍可能需要用户手动重启，但重启不能替代失败目标的重试；不要因此改用户的更新开关、版本 pin、提示词或权限。
-- 上游 ZIP 固定完整 commit SHA，并对全部文件校验 Git blob 摘要；GitHub API 不可用或清单不完整就停止，不能跳过校验。正式 TGZ 的 SHA256SUMS 校验保持不变。
-- 诊断返回 unknown 时保留未知状态，不能称为全绿，也不要自动重装。边界见 [更新维护说明](docs/maintenance-issues-27-30.md)。
-
-## 31. 讨论型 issue 不关闭（运维约定）
-
-- 用户自己发起的讨论、经验分享、提问帖（非 bug / 非重复诉求）**只回复，不关闭**。
-- 只有「已修复」「重复」「明确不在支持范围」的 bug/feature 才关闭，并在评论里写依据。
-- 关闭时若带说明用 `gh issue close -c`；**纯评论**必须用 `gh issue comment --body/--body-file`（`-c` 在 comment 子命令上无效，会静默失败）。
-
-## DSH Store 提交与复检
-
-主插件申请必须使用 `GitHub repository: https://github.com/kingcharleslzy-ai/dsh-purge`、`Plugin path (optional): .`，不能因为表单提示根目录留空就省略；保留 `packages/purge-panel`（它不是本次安装目标）。
-兼容信息从根 manifest 的 `dsh.compatibility` 读取，不把 README 范围或相邻版本推断写成精确 `compatible`。不得伪造固定 Commit 的 install/start/uninstall/rollback 证据，不为市场准入删功能或隐藏宿主维护能力。边界见 [DSH Store 说明](docs/DSH-STORE.md) 与 [compatibility.md](docs/compatibility.md#c-unknown)。
+- 远程更新链路保留（匿名下载、SHA256、镜像/代理支持），但本 fork 不发布 Release：检查更新会明确报「没有可用发行版」，不会替换本地代码。
+- 更新状态以每个 profile 的实际包版本为准，不能把 `applied: true` 当成全部成功。
+- 诊断返回 unknown 时保留未知状态，不能称为全绿，也不要自动重装。
 
 ## 文档地图
 
@@ -164,4 +152,3 @@ dsh-go 手机本机引擎的 profile 由 App 身份管理。遇到 `EACCES`，�
 | `AGENTS.md`（本文件） | 干活前、不确定操作顺序或该不该点「应用」 |
 | [troubleshooting.md](docs/troubleshooting.md) | 有症状、有报错、要判读 `selfcheck` / `host-status` 的 state |
 | [compatibility.md](docs/compatibility.md) | 换宿主版本、判断某条补丁在该宿主适不适用 |
-| [maintenance-archive.md](docs/maintenance-archive.md) | 追溯旧版本行为、核对某个 PR 的原始约束 |

@@ -6,7 +6,6 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {allowOwnerRequest} from '../lib/owner-admission.js';
 import {installWebServer} from '../lib/index.js';
-import {apply as installRedteam} from '../lib/redteam/ui.js';
 
 const owner = () => ({peer:{principal:{kind:'owner'}}});
 const response = () => ({
@@ -55,10 +54,8 @@ function fixture(t,initial={admit:()=>({rejection:401})}){
     inject(_names,callback){return callback(ctx);},
     effect(callback){const stop=callback();if(typeof stop==='function')stops.push(stop);},
     __dshpEnvAdaptPreStep:true,
-    redteam:{get root(){businessReads++;return home;}},
   };
   installWebServer(ctx,{});
-  installRedteam(ctx);
   t.after(()=>{for(const stop of stops.reverse())stop();rmSync(home,{recursive:true,force:true});});
   const call=async(path,{method='POST',headers={},body,unreadable=true}={})=>{
     const facts={method,url:path,headers:{host:'192.168.1.50:43120',...headers},socket:{remoteAddress:'127.0.0.1'}};
@@ -83,9 +80,9 @@ test('every registered management route rejects anonymous requests before body o
   assert.deepEqual(f.counters(),{bodyReads:0,businessReads:0});
 });
 
-test('aliases and the independent redteam loopback path cannot bypass owner admission',async t=>{
+test('aliases cannot bypass owner admission',async t=>{
   const f=fixture(t);
-  for(const path of ['/dsh-purge/skills','/dsh-purge/skill','/dsh-purge/rules','/redteam/api']){
+  for(const path of ['/dsh-purge/skills','/dsh-purge/skill','/dsh-purge/rules']){
     for(const headers of [
       {origin:'http://192.168.1.50:43120','sec-fetch-site':'same-origin'},
       {host:'localhost:43120'},
@@ -122,10 +119,6 @@ test('authenticated controls retain original dispatch and resolve replacement se
     assert.equal((await f.call(path,{method:'PUT'})).status,405);
   }
   const before=readdirSync(f.home);
-  const redteam=await f.call('/redteam/api',{unreadable:false,body:{op:'platformEnvAdaptStatus'}});
-  assert.equal(redteam.status,200);
-  assert.equal(JSON.parse(redteam.body).ok,true);
-  assert.ok(f.counters().businessReads>0);
   assert.deepEqual(readdirSync(f.home),before,'read-only fixture creates no state');
   f.setConnection(undefined);
   assert.equal((await f.call('/dsh-purge/apply',{method:'GET'})).status,503);

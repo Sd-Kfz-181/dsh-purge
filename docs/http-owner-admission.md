@@ -3,7 +3,7 @@
 The Purge panels manage Host files, prompts, rules, Skills, updates and backups.
 Their HTTP endpoints require an authenticated Host owner through
 `connection.admit(request)`. This includes `/dsh-purge/*`, the separate
-`/dsh-purge/community` maintenance endpoint, and `/redteam/api`.
+`/dsh-purge/community` maintenance endpoint.
 
 Normal HTTP(S) Desktop and Web pages reuse the Host's existing browser-session
 cookie. No additional Purge password, API key or client header is introduced.

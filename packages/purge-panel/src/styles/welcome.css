@@ -1,5 +1,5 @@
 /* The first-run dialog is rendered before any settings page. It must own its
-   styles and cannot depend on the optional drill vendor stylesheet. */
+   styles and must not depend on any vendor stylesheet. */
 .dshpp-welcome-mask {
   position: fixed;
   inset: 0;
@@ -134,3 +134,4 @@
   padding: 12px;
   background: transparent;
 }
+

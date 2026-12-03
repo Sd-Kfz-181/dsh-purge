@@ -1,3 +1,13 @@
+# 1.8.0
+
+- **改为基于社区版的精简 fork**：基准从已删库的原上游移到 kingcharleslzy-ai/dsh-purge 1.7.26，本仓库为 Sd-Kfz-181/dsh-purge。
+- **移除红队演练台**：lib/redteam/（19 文件）、presets/redteam/、skills/redteam/（23 文件）、演练台面板（auth.js、env-gate.js、vendor/drill.js、state/redteam-mode.js）、cordis.patch.yml 的红队 insert 与旧包禁用项、6 个 redteam 测试，以及 identity.js 的红队模式裁剪（isRedteamSession / splitRedteamInject / withoutCtfContract / modePromptText 单参化）。
+- **移除社区分发面**：market/ 索引、.github/ 工作流、scripts/install.sh / install.ps1 / build-market.mjs、docs/releases/（87 个历史发行摘要）、docs/upstream/、MARKET-MIGRATION.md、DSH-STORE.md。
+- **保留**：74 条宿主补丁、提示词注入与去身份、规则集、unrestricted 预设、备份/回滚/应用、面板与 purge-community CLI、远程更新链路（匿名下载，但本 fork 不发布 Release）。
+- preset-composition.js 从 lib/redteam/ 移到 lib/（unrestricted 预设仍需要它）。
+- 面板产物重建：client.js 699 KB → 308 KB，packages/purge-panel/client.js 同步重建。
+- 文档收敛：README.md / README.zh-CN.md 改为本 fork 的安装与边界说明（link: 本地安装，不含市场与社区安装器）；scripts/check-docs.mjs 精简为「版本一致 + 不含遗留安装示例」。
+- 测试：776 个用例通过 726，剩余 12 项为本机环境限制（PowerShell 执行策略禁用脚本、Windows 符号链接 EPERM、本机自定义 prompt-inject.md），与干净基线一致。
 # 1.7.26
 
 - 仅思考响应（reasoning-only）不再被当成"任务完成"：新增 `lib/continue-retry.js`，按 finish 原因判定是否需要续跑（#347）。

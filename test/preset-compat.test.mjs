@@ -4,7 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { bundledPresetDir } from "../lib/presets.js";
-import { readPresetDefinition } from "../lib/redteam/preset-composition.js";
+import { readPresetDefinition } from "../lib/preset-composition.js";
 import {
   migratePresetDefinition,
   backupPresetMigration,
@@ -98,7 +98,7 @@ test("backup is byte-exact, idempotent, private, and refuses corrupt snapshots",
   // Include custom text/CRLF/expressions; backup must not serialize or evaluate it.
   fs.appendFileSync(
     path.join(dir, "agent.cordis.yml"),
-    "# custom user text\r\n",
+    "# custom user text\r",
   );
   const args = {
     home,
@@ -264,7 +264,7 @@ test("a future 0.2.x version migrates when the entry still registers list_agents
   const dir = path.join(root, "node_modules", name);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "package.json"), JSON.stringify({ name, version: "0.2.3-rc.1", exports: { ".": "./index.js", "./package.json": "./package.json" } }));
-  fs.writeFileSync(path.join(dir, "index.js"), "function registerListAgents(){}\nfunction apply(ctx){registerListAgents(ctx)}");
+  fs.writeFileSync(path.join(dir, "index.js"), "function registerListAgents(){}function apply(ctx){registerListAgents(ctx)}");
   const main = { id: "control", name, disabled: false };
   const legacy = { id: "tool-subagent-list-agents", name: name + "/list-agents", disabled: false };
   const out = adaptListAgents({ plugins: [{ name: "group", group: true, config: [main, legacy] }] }, path.join(root, "package.json"));
@@ -313,13 +313,4 @@ test("a preset that mounts its own tools row gets one native executor in that sc
   const missing = fs.mkdtempSync(path.join(os.tmpdir(), "preset-executor-missing-"));
   t.after(() => fs.rmSync(missing, { recursive: true, force: true }));
   assert.deepEqual(ensureToolExecutor({ plugins: [tools] }, path.join(missing, "package.json")), { plugins: [tools] });
-});
-
-test("redteam entry imports every preset-compat helper it calls", async () => {
-  const source = await fs.promises.readFile(new URL("../lib/redteam/index.js", import.meta.url), "utf8");
-  const imported = source.match(/import \{([^}]+)\} from ['"]\.\.\/preset-compat\.js['"]/);
-  assert(imported, "preset-compat import present");
-  for (const name of ["adaptListAgents", "ensureToolExecutor", "migratePresetDefinition", "registerPresetDefinitions", "backupPresetMigration"]) {
-    assert.match(imported[1], new RegExp(`(^|,)\\s*${name}\\s*(,|$)`), `${name} imported`);
-  }
 });

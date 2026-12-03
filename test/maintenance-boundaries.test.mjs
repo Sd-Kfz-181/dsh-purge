@@ -6,7 +6,6 @@ const fs = diskFs();
 import os from 'node:os';
 import path from 'node:path';
 import {extractAsar, extractAsarToSide, verifyStagedAsar, overlayAsarUnpacked, hostFs} from '../lib/extract-asar.js';
-import {assertPathWithin} from '../lib/redteam/validate.js';
 import {restoreBackupFile, restoreBackupFileSync} from '../lib/restore-backup.js';
 import {revertAll} from '../lib/core.js';
 import {removeTreeNoFollowSync} from '../lib/remove-tree.js';
@@ -77,21 +76,6 @@ test('normal asar extracts nested files, empty files and executable permissions'
   const dest=path.join(root,'out');assert.equal(extractAsar(asar,dest),3);
   assert.equal(fs.readFileSync(path.join(dest,'folder/file'),'utf8'),'TEST');assert.equal(fs.statSync(path.join(dest,'folder/empty')).size,0);
   if(process.platform!=='win32')assert(fs.statSync(path.join(dest,'folder/exec')).mode&0o100);
-}));
-
-test('path validation rejects actual outside symlink or Windows junction including new files',owned(root=>{
-  const allowed=path.join(root,'allowed'),other=path.join(root,'other');fs.mkdirSync(allowed);fs.mkdirSync(other);
-  fs.writeFileSync(path.join(other,'secret'),'keep');fs.symlinkSync(other,path.join(allowed,'link'),process.platform==='win32'?'junction':'dir');
-  for(const name of ['secret','new/child'])assert.throws(()=>assertPathWithin(path.join(allowed,'link',name),[allowed]),/outside allowed roots/);
-  assert.equal(assertPathWithin(path.join(allowed,'new/child'),[allowed]),path.join(allowed,'new/child'));
-  assert.throws(()=>assertPathWithin(path.join(root,'allowed-neighbor'),[allowed]),/outside/);
-  assert.throws(()=>assertPathWithin('',[allowed]),/Invalid/);
-  fs.mkdirSync(path.join(allowed,'inner'));fs.symlinkSync(path.join(allowed,'inner'),path.join(allowed,'safe'),process.platform==='win32'?'junction':'dir');
-  assert.equal(assertPathWithin(path.join(allowed,'safe/new'),[allowed]),path.join(allowed,'safe/new'));
-  fs.symlinkSync(allowed,path.join(root,'alias'),process.platform==='win32'?'junction':'dir');
-  assert.equal(assertPathWithin(path.join(root,'alias/new'),[path.join(root,'alias')]),path.join(root,'alias/new'));
-  fs.symlinkSync(path.join(other,'absent'),path.join(allowed,'dangling'),process.platform==='win32'?'junction':'dir');
-  assert.throws(()=>assertPathWithin(path.join(allowed,'dangling/new'),[allowed]),/ENOENT/);
 }));
 
 test('asar and unpacked overlay refuse pre-existing junctions without touching targets',owned(root=>{
