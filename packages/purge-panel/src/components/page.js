@@ -1,7 +1,7 @@
 // Full-page shell for the left sidebar entry. Replaces the old right-sidebar
 // drawer: same components, but laid out like a DSH settings page (host font,
 // host tokens, one column, explanations in "?" tips instead of paragraphs).
-import { h, useState, useCallback } from "../shared/react.js";
+import { h, useState, useCallback, useEffect, useRef } from "../shared/react.js";
 import { PURGE_CSS, NATIVE_CSS, PAGE_CSS } from "../styles/index.js";
 import { compatibilityLevelText, useT } from "../shared/locale.js";
 import { InjectSettings } from "./inject-settings.js";
@@ -213,15 +213,32 @@ export function PurgePage() {
   const [tab, setTab] = useState("status");
   const [visited, setVisited] = useState({ status: true });
   const [info, setInfo] = useState(null);
+  // 页签条是粘性的，状态页的操作行要贴住它下面；高度实测后写进 CSS 变量，
+  // 拿不到测量值时用 CSS 里的兜底值（44px），不会叠在一起。
+  const [tabsHeight, setTabsHeight] = useState(0);
+  const tabsRef = useRef(null);
+  useEffect(() => {
+    const node = tabsRef.current;
+    if (!node || typeof ResizeObserver === "undefined") return undefined;
+    const observer = new ResizeObserver(() => {
+      const next = node.offsetHeight || 0;
+      setTabsHeight((prev) => (prev === next ? prev : next));
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
   const select = (id) => {
     setTab(id);
     setVisited((v) => Object.assign({}, v, { [id]: true }));
   };
   const mergeInfo = useCallback((s) => s && setInfo(s), []);
   const active = TABS.find((row) => row[0] === tab) || TABS[0];
+  const shellStyle = tabsHeight
+    ? { "--dshpp-tabs-h": tabsHeight + "px" }
+    : undefined;
   return h(
     "div",
-    { className: "dshpp-page" },
+    { className: "dshpp-page", style: shellStyle },
     h("style", null, PURGE_CSS + NATIVE_CSS + PAGE_CSS),
     h(
       "header",
@@ -249,7 +266,7 @@ export function PurgePage() {
     h(LayoutNotice, { info }),
     h(
       "nav",
-      { className: "dshpp-page-tabs", role: "tablist" },
+      { className: "dshpp-page-tabs", role: "tablist", ref: tabsRef },
       TABS.map(([id, label]) =>
         h(
           "button",

@@ -51,6 +51,13 @@
   --dshpp-fs-xl: 30px;
   --dshpp-gap: 12px;
   --dshpp-num: "Cascadia Mono", "Sarasa Mono SC", ui-monospace, monospace;
+  /* 粘性条底色：页面底色本身透明，粘性元素必须自带接近不透明的底 */
+  --dshpp-sticky: color-mix(
+    in srgb,
+    var(--dsw-alias-bg-layer-1, #ffffff) 94%,
+    transparent
+  );
+  --dshpp-tabs-h: 44px;
 
   box-sizing: border-box;
   container: purge-page / inline-size;
@@ -81,6 +88,11 @@ body[data-ds-dark-theme] .dshpp-page,
   --dshpp-bad: #f87171;
   --dshpp-bad-soft: color-mix(in srgb, #f87171 14%, transparent);
   --dshpp-switch-off: rgba(255, 255, 255, 0.28);
+  --dshpp-sticky: color-mix(
+    in srgb,
+    var(--dsw-alias-bg-layer-1, #131417) 94%,
+    transparent
+  );
 }
 .dshpp-page *,
 .dshpp-page *::before,
@@ -169,12 +181,19 @@ body[data-ds-dark-theme] .dshpp-page,
   background: var(--dshpp-bad);
 }
 
-/* 页签：下划线式，跟 DSH 设置页的 tab 一致 */
+/* 页签：下划线式，粘在滚动容器顶部。
+   粘性元素必须自带不透明底（页面底色本身是透明的），否则内容会从底下透出来。 */
 .dshpp-page-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 6;
   display: flex;
   gap: 2px;
   margin: 10px 0 0;
+  padding: 0 2px;
   border-bottom: 1px solid var(--dshpp-line);
+  background: var(--dshpp-sticky, var(--dsw-alias-bg-layer-1, transparent));
+  backdrop-filter: blur(10px);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -187,33 +206,44 @@ body[data-ds-dark-theme] .dshpp-page,
   background: transparent;
   color: var(--dshpp-mute);
   font: inherit;
-  font-size: 1em;
+  font-size: var(--dshpp-fs-md);
+  min-height: 40px;
   padding: 10px 12px;
+  border-radius: var(--dshpp-radius-sm) var(--dshpp-radius-sm) 0 0;
   border-bottom: 2px solid transparent;
   margin-bottom: -1px;
   cursor: pointer;
   white-space: nowrap;
+  transition:
+    color 120ms ease,
+    background 120ms ease;
 }
 .dshpp-page-tabs button:hover {
   color: var(--dshpp-fg);
+  background: var(--dshpp-bg-2);
 }
 .dshpp-page-tabs button[aria-selected="true"] {
   color: var(--dshpp-fg);
   border-bottom-color: var(--dshpp-accent);
   font-weight: 600;
 }
+.dshpp-page-tabs button:focus-visible {
+  outline: var(--dshpp-focus) solid var(--dshpp-accent);
+  outline-offset: -2px;
+}
 
+/* 卡片节奏：两段容器都用同一个间距 token（12px），别再各写各的 16/18px */
 .dshpp-page-body {
-  padding-top: 18px;
+  padding-top: var(--dshpp-gap);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--dshpp-gap);
   min-width: 0;
 }
 .dshpp-sec {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--dshpp-gap);
   min-width: 0;
 }
 .dshpp-sec[hidden] {
@@ -1173,14 +1203,21 @@ body[data-ds-dark-theme] .dshpp-page,
 
 /* ── 视觉刻度：圆角、字号、数字对齐统一走顶部那套 token（1.8.3 起） ────── */
 
-/* 标题行：页面名 + 操作组 + 扫描时间 */
-.dshpp-status-head {
+/* 标题行：页面名 + 操作组 + 扫描时间。贴住粘性页签条，长列表滚动时
+   「应用 / 还原 / 卸载」始终可点；底色与卡片一致，未滚动时看不出来。 */
+.dshpp-page .dshpp-status-head {
+  position: sticky;
+  top: calc(var(--dshpp-tabs-h) + 2px);
+  z-index: 5;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 14px;
   flex-wrap: wrap;
   margin: 2px 0 var(--dshpp-gap);
+  padding: 6px 0;
+  background: var(--dshpp-sticky);
+  backdrop-filter: blur(10px);
 }
 .dshpp-status-title {
   margin: 0;
