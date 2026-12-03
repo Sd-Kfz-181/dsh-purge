@@ -1,3 +1,13 @@
+# 1.10.0
+
+**界面结构第二批（沿用 OpenCode Go 的壳层思路：壳固定、内容滚动）**：
+
+- **页签条粘性**：`.dshpp-page-tabs` 改为 `position: sticky; top: 0`，自带不透明底（`--dshpp-sticky`，94% 宿主 layer-1 + `backdrop-filter: blur(10px)`）——页面底色本身是透明的，粘性条不带底会透出滚动内容。
+- **操作行粘性**：「应用 / 还原 / 卸载」所在的 `.dshpp-status-head` 贴住页签条下沿（`top: calc(var(--dshpp-tabs-h) + 2px)`），57 条补丁明细滚动时也能直接点。页签高度由 `ResizeObserver` 实测后写进 `--dshpp-tabs-h`，未测量时用 44px 兜底，不会叠在一起。
+- **卡片节奏统一**：`.dshpp-page-body` 与 `.dshpp-sec` 的间距从 16px / 18px 收敛到 `--dshpp-gap`（12px），与卡片内部 `gap: 12px` 同拍。
+- **页签视觉**：按钮补 `min-height: 40px`、hover 底色、上圆角、`focus-visible` 描边、颜色/背景 120ms 过渡；选中态仍是 accent 下划线。
+- 验证：`test:ui` PASS、`check:client` PASS（根 311,575 / 面板 311,578 字节）、`check:docs` ✓ 1.10.0；CSS 括号平衡、令牌无缺失引用。
+
 # 1.9.1
 
 - **修复：「应用」按钮在深色下变成白框、文字看不见**。该按钮原本写的是「反色」——背景 `--dshpp-fg`（深色下近白）、文字 `--dshpp-bg`；而 `--dshpp-bg` 是 `var(--dsw-alias-bg-layer-1, transparent)`，在这个上下文里落到了 `transparent`，于是白底 + 透明字，整个按钮空掉。
