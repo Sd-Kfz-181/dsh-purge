@@ -50,6 +50,7 @@
   --dshpp-fs-lg: 19px;
   --dshpp-fs-xl: 30px;
   --dshpp-gap: 12px;
+  --dshpp-ctl-h: 32px;
   --dshpp-num: "Cascadia Mono", "Sarasa Mono SC", ui-monospace, monospace;
   /* 粘性条底色：页面底色本身透明，粘性元素必须自带接近不透明的底 */
   --dshpp-sticky: color-mix(
@@ -295,6 +296,28 @@ body[data-ds-dark-theme] .dshpp-page,
   }
 }
 
+/* 表单控件统一：同一高度、圆角、字号。此前完全吃宿主默认，同一个页面里
+   输入框 / 下拉 / 多行框高度各不相同。 */
+.dshpp-page :is(input:not([type="checkbox"]):not([type="radio"]), select) {
+  box-sizing: border-box;
+  height: var(--dshpp-ctl-h);
+  padding: 0 10px;
+  border-radius: var(--dshpp-radius-ctl);
+  font-size: var(--dshpp-fs-md);
+}
+.dshpp-page textarea {
+  box-sizing: border-box;
+  min-height: 72px;
+  padding: 8px 10px;
+  border-radius: var(--dshpp-radius-ctl);
+  font-size: var(--dshpp-fs-md);
+  line-height: 1.6;
+}
+.dshpp-page :is(input, select, textarea):focus-visible {
+  outline: var(--dshpp-focus) solid var(--dshpp-accent);
+  outline-offset: 1px;
+}
+
 .dshpp-page .dshpp-muted,
 .dshpp-page .dshpp-hint {
   color: var(--dshpp-mute) !important;
@@ -388,9 +411,12 @@ body[data-ds-dark-theme] .dshpp-page,
 .dshpp-page .dshpp-pill {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: 24px;
   padding: 1px 8px;
-  border-radius: 999px;
-  font-size: 0.8em;
+  border-radius: var(--dshpp-radius-pill);
+  font-size: var(--dshpp-fs-xs);
+  font-variant-numeric: tabular-nums;
   border: 1px solid var(--dshpp-line);
   color: var(--dshpp-mute);
 }
@@ -410,7 +436,7 @@ body[data-ds-dark-theme] .dshpp-page,
 .dshpp-page .dshpp-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.86em;
+  font-size: var(--dshpp-fs-md);
 }
 .dshpp-page .dshpp-table th,
 .dshpp-page .dshpp-table td {
@@ -420,27 +446,48 @@ body[data-ds-dark-theme] .dshpp-page,
   vertical-align: top;
   overflow-wrap: anywhere;
 }
+/* # 列定宽 + 等宽数字：编号与后面的中文名不会因为位数变化而错位 */
+.dshpp-page .dshpp-table th:first-child,
+.dshpp-page .dshpp-table td:first-child,
+.dshpp-page .dshpp-id {
+  width: 56px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--dshpp-mute);
+}
 .dshpp-page .dshpp-table th {
   color: var(--dshpp-mute);
   font-weight: 500;
   font-size: 0.95em;
 }
 .dshpp-page .dshpp-group-h {
-  display: flex;
+  /* 组头：展开箭头 | 名称 | 已应用/应有 | 状态胶囊。四列固定，数字列右对齐，
+     展开时各行的计数、胶囊都在同一竖线上，扫读不用来回找。 */
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto minmax(88px, auto);
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  column-gap: 10px;
   width: 100%;
+  min-height: 40px;
   border: 0;
   background: transparent;
   color: inherit;
   font: inherit;
   padding: 8px 0;
+  text-align: left;
   cursor: pointer;
 }
 .dshpp-page .dshpp-count {
   color: var(--dshpp-mute);
-  font-size: 0.85em;
+  font-size: var(--dshpp-fs-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.dshpp-page .dshpp-group-chips {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
 }
 
 /* 演练台占满剩余高度 */
@@ -1127,22 +1174,14 @@ body[data-ds-dark-theme] .dshpp-page,
   .dshpp-group-notes {
     padding-left: 12px;
   }
-  /* 窄屏：组头允许换行，状态胶囊独占一行，否则只会露出第一个 */
+  /* 窄屏：组头退成三列，状态胶囊另起一行，否则只会露出第一个 */
   .dshpp-group-h {
-    flex-wrap: wrap;
+    grid-template-columns: 12px minmax(0, 1fr) auto;
     row-gap: 4px;
   }
   .dshpp-group-chips {
-    flex: 1 0 100%;
-    margin-left: 0;
+    grid-column: 1 / -1;
     justify-content: flex-start;
-  }
-  .dshpp-group-h {
-    justify-content: flex-start;
-    column-gap: 8px;
-  }
-  .dshpp-group-h .dshpp-count {
-    margin-left: auto;
   }
   /* 三列表格在 360px 会顶破容器：固定列宽 + 允许状态词换行 */
   .dshpp-page .dshpp-table {
