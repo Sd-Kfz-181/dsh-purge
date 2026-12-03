@@ -21,11 +21,8 @@
   --dshpp-accent-soft: color-mix(in srgb, #2563eb 12%, transparent);
   --dshpp-on-accent: #fff;
   --dshpp-ok: #15803d;
-  --dshpp-ok-soft: color-mix(in srgb, #15803d 12%, transparent);
   --dshpp-warn: #b45309;
-  --dshpp-warn-soft: color-mix(in srgb, #b45309 12%, transparent);
   --dshpp-bad: #b91c1c;
-  --dshpp-bad-soft: color-mix(in srgb, #b91c1c 12%, transparent);
 
   /* 实心按钮：主动作跟随强调色（同一套色相），危险动作单独一套红 */
   --dshpp-primary: var(--dshpp-accent);
@@ -51,7 +48,6 @@
   --dshpp-fs-xl: 30px;
   --dshpp-gap: 12px;
   --dshpp-ctl-h: 32px;
-  --dshpp-num: "Cascadia Mono", "Sarasa Mono SC", ui-monospace, monospace;
   /* 粘性条底色：页面底色本身透明，粘性元素必须自带接近不透明的底 */
   --dshpp-sticky: color-mix(
     in srgb,
@@ -83,11 +79,8 @@ body[data-ds-dark-theme] .dshpp-page,
   --dshpp-accent: #4d6bfe;
   --dshpp-accent-soft: color-mix(in srgb, #4d6bfe 18%, transparent);
   --dshpp-ok: #6ee7a8;
-  --dshpp-ok-soft: color-mix(in srgb, #6ee7a8 14%, transparent);
   --dshpp-warn: #f0c674;
-  --dshpp-warn-soft: color-mix(in srgb, #f0c674 14%, transparent);
   --dshpp-bad: #f87171;
-  --dshpp-bad-soft: color-mix(in srgb, #f87171 14%, transparent);
   --dshpp-switch-off: rgba(255, 255, 255, 0.28);
   --dshpp-sticky: color-mix(
     in srgb,
@@ -561,28 +554,6 @@ body[data-ds-dark-theme] .dshpp-page,
   color: var(--dshpp-warn);
   background: color-mix(in srgb, var(--dshpp-warn) 10%, transparent);
   font-size: 0.86em;
-}
-
-/* 操作条：最常用的「应用」固定在内容区顶部 */
-.dshpp-page .dshpp-actions {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 0 12px;
-  margin: -4px 0 6px;
-  background: linear-gradient(
-    var(--dsw-alias-bg-base, canvas) 78%,
-    transparent
-  );
-  backdrop-filter: blur(2px);
-  border-bottom: 1px solid var(--dshpp-line);
-}
-.dshpp-page .dshpp-actions .dshpp-pill {
-  margin-left: auto;
 }
 
 /* 指标：三列紧凑 */

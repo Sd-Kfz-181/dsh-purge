@@ -241,10 +241,6 @@
   opacity: 0.75;
   width: 42px;
 }
-.dshpp-actions {
-  text-align: right;
-  white-space: nowrap;
-}
 .dshpp-row {
   display: flex;
   align-items: center;
