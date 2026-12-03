@@ -1,3 +1,10 @@
+# 1.9.1
+
+- **修复：「应用」按钮在深色下变成白框、文字看不见**。该按钮原本写的是「反色」——背景 `--dshpp-fg`（深色下近白）、文字 `--dshpp-bg`；而 `--dshpp-bg` 是 `var(--dsw-alias-bg-layer-1, transparent)`，在这个上下文里落到了 `transparent`，于是白底 + 透明字，整个按钮空掉。
+- 改为实心强调色 + `--dshpp-on-accent` 文字，与「保存」等主按钮同一套；hover 走 `--dshpp-primary-hover`，不再靠 `opacity`。
+- 顺带核对了其余反色写法：`background: var(--dshpp-fg)` / `color: var(--dshpp-bg…)` 已无残留；剩余两处 `#fff` 文字在重启弹窗里，各自都有深色底配对，保持原样。
+- 验证：`test:ui` PASS、`check:client` PASS（根 309,164 / 面板 309,167 字节）、`check:docs` ✓ 1.9.1。
+
 # 1.9.0
 
 **界面重做（不改功能与配置语义）**：色板、刻度、间距统一成一套，参照 `dsh-opencode-go` 的做法——插件自己维护 token，只把背景/边框/正文交给宿主主题。
