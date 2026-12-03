@@ -1,3 +1,10 @@
+# 1.8.1
+
+- **修复：面板「注入与分层 → 启用注入」点了不生效**。`POST /dsh-purge/inject-config` 的 `mergeInjectConfig` 只写 `excludePresets` / `excludeSessions` / `layers`，把 `enabled` 排在白名单外；而面板开关写的正是 `enabled`、`GET` 又按 `enabled !== false` 呈现，于是每次点击都被后端丢回，界面永远弹回「开」。现在 `enabled` 是白名单字段，只接受真正的布尔值（`"false"` / `1` / `null` 这类伪布尔一律忽略，不会把总开关写坏）。
+- **修复：自检「当前 profile 的权限选择」的提示不可操作**。该层在 profile 未固定权限预设时如实报未生效，但只写了「若是有意设置，无需调整」。现在直接给出固定方式，并标出 profile 补丁层是整段替换 `config`、必须连 `presets` 表一起写，否则会把上游预设表弄丢。
+- 配套文档：`docs/INSTALLATION.md` 新增「固定完全访问」一节；`AGENTS.md` §1 的「权限配置」行说明 1.7.24 起权限边界由宿主配置承担、自检按这条 profile 配置判定。
+- 测试：777 个用例通过 727，剩余 12 项为本机环境限制（PowerShell 执行策略禁用脚本、Windows 符号链接 EPERM、本机自定义 prompt-inject.md、网络类），与 1.8.0 相同。
+
 # 1.8.0
 
 - **改为基于社区版的精简 fork**：基准从已删库的原上游移到 kingcharleslzy-ai/dsh-purge 1.7.26，本仓库为 Sd-Kfz-181/dsh-purge。

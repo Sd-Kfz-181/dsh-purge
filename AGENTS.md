@@ -1,7 +1,7 @@
 # AGENTS.md — 给 AI agent 的 Purge 使用说明书
 
 > 写给**在 DSH 里干活的 agent**，不是营销文档。
-> 当前版本：**1.8.0**（社区版 1.7.26 的精简 fork） · 适配 DSH Desktop **0.2.2-rc.5**（0.2.2-rc.1 / rc.2 / rc.3 / rc.4 与 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 同样通过）
+> 当前版本：**1.8.1**（社区版 1.7.26 的精简 fork） · 适配 DSH Desktop **0.2.2-rc.5**（0.2.2-rc.1 / rc.2 / rc.3 / rc.4 与 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 同样通过）
 > 版本号由 `npm run check:docs` 与 `package.json` 校验，发版必须同步；本文件是操作手册，不是变更日志。
 
 ---
@@ -21,7 +21,7 @@
 | **宿主补丁**（74 条） | 本插件写进 DSH 源码 | 点「应用」写入 → **退出重开**才加载 | `selfcheck` 看各层 `applied/required` |
 | **提示词注入** | 插件运行时（每步重贴） | `prompt-inject.md` 作为 `dsh-purge` section | 探针（§4）或 `selfcheck` 的「运行时提示词注入」 |
 | **破甲强化段** | 插件运行时 | 尾部 section（默认开） | `purge-community boost` |
-| **权限配置** | 宿主 profile 和会话自己的权限选择 | 新装默认沿用宿主策略，旧宿主可能保留先前写入的补丁 | `selfcheck` 的「当前 profile 的权限选择」 |
+| **权限配置** | 宿主 profile 和会话自己的权限选择 | 1.7.24 起本插件不再改写沙箱/审批宿主补丁，边界完全由这条 profile 配置承担；不写就沿用宿主默认（`workspace-write` + `ask`） | `selfcheck` 的「当前 profile 的权限选择」；固定方法见 §12 与 [INSTALLATION](docs/INSTALLATION.md#pin-permission) |
 | **agent 预设** | `unrestricted` 预设 | 新会话下拉里选 | 面板/预设下拉 |
 
 **关键结论**：宿主补丁与权限配置仍为全局；提示词注入和强化段默认全局，可用 `excludePresets` 按预设排除。排除不等于撤销全局补丁。
@@ -104,7 +104,7 @@ purge-community probe new
 
 | 组件 | 值 |
 | --- | --- |
-| 插件 | `dsh-purge-community` 1.8.0 |
+| 插件 | `dsh-purge-community` 1.8.1 |
 | 已验证宿主 | DSH Desktop 0.2.2-rc.5 / rc.4 / rc.3 / rc.2 / rc.1 / 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 |
 | 0.2.2-rc.3 | 官方 rc.3 隔离副本 74 条补丁（本分支已移除 14 条权限补丁）/ 二次应用幂等；真实 Host Loader 预设注册通过。Windows rc.3 未复测补丁。 |
 | 其它宿主 | 允许应用，但 `selfcheck` 会标"未验证"；先看 `diagnose` |
