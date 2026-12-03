@@ -1,3 +1,6 @@
+/* 历史「设置页」表面。颜色一律继承共享色板（page.css 的 .dshpp-page 与 base.css 的
+   :is(.dshpp-page, .dshpp-root) 令牌块），这里只保留布局，避免再出现第二套色板。
+   当前所有入口都渲染 .dshpp-page，本文件仅在宿主沿用旧表面时兜底。 */
 .dshpp-native.dshpp-root {
   --dshpp-display: inherit;
   --dshpp-sans: inherit;
@@ -6,12 +9,7 @@
   --dshpp-line: var(--dsw-alias-border-l1, #ddd);
   --dshpp-ink: var(--dsw-alias-label-primary, #171717);
   --dshpp-mute: var(--dsw-alias-label-secondary, #777);
-  --dshpp-accent: var(--dsw-alias-brand-primary, #4775ed);
   --dshpp-fill: var(--dsw-alias-interactive-bg-hover, #f3f3f3);
-  /* 开关色板：显式取值，不借 brand（宿主的 brand 是单色，深色下近白）。 */
-  --dshpp-switch-on: #2563eb;
-  --dshpp-switch-knob: #fff;
-  --dshpp-switch-off: rgba(127, 127, 127, 0.24);
   container: purge-settings / inline-size;
   font: inherit;
   font-size: var(--dsh-content-font-size, 14px);
@@ -24,10 +22,6 @@
   border-radius: 0;
   overflow: hidden;
   box-sizing: border-box;
-}
-body[data-ds-dark-theme] .dshpp-native.dshpp-root {
-  --dshpp-switch-on: #4d6bfe;
-  --dshpp-switch-off: rgba(255, 255, 255, 0.28);
 }
 .dshpp-native * {
   box-sizing: border-box;
@@ -149,7 +143,7 @@ body[data-ds-dark-theme] .dshpp-native.dshpp-root {
   background: var(--dsw-alias-label-primary, #171717);
 }
 .dshpp-native :is(button, input, select, textarea):focus-visible {
-  outline: 2px solid var(--dshpp-accent);
+  outline: var(--dshpp-focus) solid var(--dshpp-accent);
   outline-offset: 2px;
   box-shadow: none;
 }
@@ -159,7 +153,7 @@ body[data-ds-dark-theme] .dshpp-native.dshpp-root {
   line-height: 1.6;
   min-height: 260px;
   width: 100%;
-  border-radius: 8px;
+  border-radius: var(--dshpp-radius-ctl);
   background: transparent;
   color: inherit;
 }
@@ -289,7 +283,7 @@ body[data-ds-dark-theme] .dshpp-native.dshpp-root {
   flex-direction: column;
   gap: 8px;
   padding: 18px;
-  border-radius: 12px;
+  border-radius: var(--dshpp-radius-card);
   border: 1px solid var(--dshpp-line);
   background: var(--dsw-alias-bg-layer-1, #fffcf7);
   color: var(--dshpp-ink);
@@ -357,7 +351,7 @@ body[data-ds-dark-theme] .dshpp-native.dshpp-root {
   border-color: var(--dshpp-switch-on, #2563eb);
 }
 .dshpp-setting-row .dshpp-track:focus-visible {
-  outline: 2px solid var(--dshpp-switch-on, #2563eb);
+  outline: var(--dshpp-focus) solid var(--dshpp-switch-on, #2563eb);
   outline-offset: 3px;
 }
 @container purge-settings (max-width: 520px) {

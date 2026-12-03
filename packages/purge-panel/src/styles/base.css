@@ -17,7 +17,10 @@
   color: var(--dshpp-ink);
   font-family: var(--dshpp-sans);
 }
-.dshpp-root {
+/* 令牌块同时挂在真实根（.dshpp-page）和历史根（.dshpp-root）上：
+ * page.css 后加载、同名令牌以它为准；这里只补齐 paper / 字体 / fill 这些 page.css 不定义的项。
+ * accent / 状态色一律取显式值，不借宿主的单色 brand（深色下 brand 近白，会把强调色画成白色）。 */
+:is(.dshpp-page, .dshpp-root) {
   --dshpp-bg: transparent;
   --dshpp-paper: color-mix(
     in srgb,
@@ -35,20 +38,12 @@
     var(--dsw-alias-border-l1, #c8c2b6) 78%,
     transparent
   );
-  --dshpp-fill: color-mix(
-    in srgb,
-    var(--dsw-alias-brand-primary, #6d8f78) 14%,
-    transparent
-  );
-  --dshpp-accent: var(--dsw-alias-brand-primary, #3f6b52);
-  --dshpp-accent-soft: color-mix(
-    in srgb,
-    var(--dsw-alias-brand-primary, #6d8f78) 18%,
-    transparent
-  );
-  --dshpp-ok: #1f7a45;
-  --dshpp-warn: #8a5a12;
-  --dshpp-bad: #9a3434;
+  --dshpp-fill: color-mix(in srgb, currentColor 8%, transparent);
+  --dshpp-accent: #2563eb;
+  --dshpp-accent-soft: color-mix(in srgb, #2563eb 12%, transparent);
+  --dshpp-ok: #15803d;
+  --dshpp-warn: #b45309;
+  --dshpp-bad: #b91c1c;
 }
 .dshpp-root[data-theme="white"] {
   color-scheme: light;
@@ -920,164 +915,6 @@ body[data-ds-dark-theme]
     animation: none;
   }
 }
-body:not([data-ds-dark-theme]) .dshpp-auth-modal {
-  background: color-mix(
-    in srgb,
-    var(--dsw-alias-bg-layer-1, #fffcf7) 92%,
-    transparent
-  );
-  color: var(--dsw-alias-label-primary, #1a1916);
-  border-color: color-mix(
-    in srgb,
-    var(--dsw-alias-border-l1, #c9c3b6) 80%,
-    transparent
-  );
-  backdrop-filter: blur(18px) saturate(1.3);
-  -webkit-backdrop-filter: blur(18px) saturate(1.3);
-}
-body:not([data-ds-dark-theme]) .dshpp-auth-legal {
-  background: color-mix(
-    in srgb,
-    var(--dsw-alias-bg-layer-2, #f3f0e8) 90%,
-    transparent
-  );
-  color: var(--dsw-alias-label-primary, #1a1916);
-  border-color: color-mix(
-    in srgb,
-    var(--dsw-alias-border-l1, #c9c3b6) 80%,
-    transparent
-  );
-}
-body:not([data-ds-dark-theme]) .dshpp-auth-warn {
-  background: color-mix(in srgb, #f5e6c8 88%, transparent);
-  color: #6b4a10;
-}
-body:not([data-ds-dark-theme]) .dshpp-auth-ops button {
-  border-color: var(--dsw-alias-border-l1, #c9c3b6);
-  color: var(--dsw-alias-label-primary, #1a1916);
-  background: color-mix(
-    in srgb,
-    var(--dsw-alias-bg-layer-1, #fff) 88%,
-    transparent
-  );
-}
-body:not([data-ds-dark-theme]) .dshpp-auth-ops button.primary {
-  background: var(--dsw-alias-brand-primary, #3f6b52);
-  border-color: var(--dsw-alias-brand-primary, #3f6b52);
-  color: #fff;
-}
-.dshpp-env-dialog {
-  position: fixed;
-  inset: 0;
-  width: min(480px, calc(100% - 32px));
-  max-height: calc(100% - 32px);
-  margin: auto;
-  border: 0;
-  padding: 0;
-  border-radius: 12px;
-  background: transparent;
-}
-.dshpp-env-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.55);
-}
-.dshpp-env-dialog .dshpp-auth-modal {
-  box-sizing: border-box;
-  width: 100%;
-  overflow: auto;
-}
-.dshpp-auth-mask {
-  position: fixed;
-  inset: 0;
-  z-index: 10100;
-  background: rgba(0, 0, 0, 0.62);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  pointer-events: auto;
-}
-.dshpp-auth-modal {
-  width: min(680px, 100%);
-  max-height: min(88vh, 820px);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 16px;
-  border: 1px solid var(--dsw-alias-border-l1, #333);
-  border-radius: 12px;
-  background: var(--dsw-alias-bg-layer-1, #1a1a1a);
-  color: var(--dsw-alias-label-primary, #eee);
-}
-.dshpp-auth-modal h2 {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 600;
-}
-.dshpp-auth-warn {
-  padding: 8px 10px;
-  border-radius: 8px;
-  background: #3a2e18;
-  color: #f0d48a;
-  font-size: 13px;
-}
-.dshpp-auth-legal {
-  overflow: auto;
-  height: 300px;
-  margin: 0;
-  padding: 10px 12px;
-  border: 1px solid var(--dsw-alias-border-l1, #333);
-  border-radius: 8px;
-  background: #121212;
-  font-size: 13px;
-  line-height: 1.55;
-}
-.dshpp-auth-legal h3 {
-  margin: 14px 0 4px;
-  font-size: 13px;
-}
-.dshpp-auth-legal h3:first-child {
-  margin-top: 0;
-}
-.dshpp-auth-legal p {
-  margin: 0 0 8px;
-}
-.dshpp-auth-checks {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 13px;
-}
-.dshpp-auth-checks label {
-  display: flex;
-  gap: 8px;
-  align-items: flex-start;
-}
-.dshpp-auth-checks label.locked {
-  opacity: 0.45;
-}
-.dshpp-auth-ops {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-}
-.dshpp-auth-ops button {
-  appearance: none;
-  border: 1px solid var(--dsw-alias-border-l1, #444);
-  background: transparent;
-  color: inherit;
-  border-radius: 8px;
-  padding: 6px 12px;
-  cursor: pointer;
-  font: inherit;
-}
-.dshpp-auth-ops button.primary {
-  background: #2a4033;
-  border-color: #8fbf9a;
-}
-.dshpp-auth-ops button:disabled {
-  opacity: 0.45;
-  cursor: default;
-}
 .dshpp-icon-btn {
   appearance: none;
   display: inline-flex;
@@ -1086,7 +923,7 @@ body:not([data-ds-dark-theme]) .dshpp-auth-ops button.primary {
   height: 32px;
   padding: 0 10px;
   border: 1px solid
-    color-mix(in srgb, var(--dsw-alias-brand-primary, #6dbf8c) 45%, transparent);
+    color-mix(in srgb, var(--dshpp-accent, #2563eb) 45%, transparent);
   border-radius: 8px;
   background: transparent;
   color: var(--dsw-alias-label-secondary, currentColor);
@@ -1096,24 +933,24 @@ body:not([data-ds-dark-theme]) .dshpp-auth-ops button.primary {
   flex: 0 0 auto;
 }
 .dshpp-icon-btn:hover {
-  border-color: var(--dsw-alias-brand-primary, #6dbf8c);
+  border-color: var(--dshpp-accent, #2563eb);
   background: color-mix(
     in srgb,
-    var(--dsw-alias-brand-primary, #6dbf8c) 12%,
+    var(--dshpp-accent, #2563eb) 12%,
     transparent
   );
   color: var(--dsw-alias-label-primary, currentColor);
 }
 .dshpp-icon-btn.on {
-  border-color: var(--dsw-alias-brand-primary, #6dbf8c);
-  color: var(--dsw-alias-brand-primary, #6dbf8c);
+  border-color: var(--dshpp-accent, #2563eb);
+  color: var(--dshpp-accent, #2563eb);
   background: color-mix(
     in srgb,
-    var(--dsw-alias-brand-primary, #6dbf8c) 16%,
+    var(--dshpp-accent, #2563eb) 16%,
     transparent
   );
   box-shadow: 0 0 0 1px
-    color-mix(in srgb, var(--dsw-alias-brand-primary, #6dbf8c) 28%, transparent);
+    color-mix(in srgb, var(--dshpp-accent, #2563eb) 28%, transparent);
 }
 .dshpp-hbtn {
   appearance: none;
@@ -1122,7 +959,7 @@ body:not([data-ds-dark-theme]) .dshpp-auth-ops button.primary {
   align-items: center;
   gap: 6px;
   border: 1px solid
-    color-mix(in srgb, var(--dsw-alias-brand-primary, #6dbf8c) 55%, transparent);
+    color-mix(in srgb, var(--dshpp-accent, #2563eb) 55%, transparent);
   background: transparent;
   color: var(--dsw-alias-label-secondary, currentColor);
   cursor: pointer;
@@ -1132,33 +969,33 @@ body:not([data-ds-dark-theme]) .dshpp-auth-ops button.primary {
   white-space: nowrap;
 }
 .dshpp-hbtn:hover {
-  border-color: var(--dsw-alias-brand-primary, #6dbf8c);
+  border-color: var(--dshpp-accent, #2563eb);
   background: color-mix(
     in srgb,
-    var(--dsw-alias-brand-primary, #6dbf8c) 12%,
+    var(--dshpp-accent, #2563eb) 12%,
     transparent
   );
   color: var(--dsw-alias-label-primary, currentColor);
 }
 .dshpp-hbtn.on {
-  border-color: var(--dsw-alias-brand-primary, #6dbf8c);
-  color: var(--dsw-alias-brand-primary, #6dbf8c);
+  border-color: var(--dshpp-accent, #2563eb);
+  color: var(--dshpp-accent, #2563eb);
   background: color-mix(
     in srgb,
-    var(--dsw-alias-brand-primary, #6dbf8c) 18%,
+    var(--dshpp-accent, #2563eb) 18%,
     transparent
   );
   box-shadow: 0 0 0 1px
-    color-mix(in srgb, var(--dsw-alias-brand-primary, #6dbf8c) 32%, transparent);
+    color-mix(in srgb, var(--dshpp-accent, #2563eb) 32%, transparent);
 }
 .dshpp-live-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
   flex: none;
-  background: var(--dsw-alias-brand-primary, #6dbf8c);
+  background: var(--dshpp-accent, #2563eb);
   box-shadow: 0 0 0 3px
-    color-mix(in srgb, var(--dsw-alias-brand-primary, #6dbf8c) 28%, transparent);
+    color-mix(in srgb, var(--dshpp-accent, #2563eb) 28%, transparent);
 }
 /* 玻璃跟随宿主颜色。字重和底的不透明度分开：壳透，字坐在更实的一层上。 */
 
