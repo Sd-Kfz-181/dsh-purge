@@ -1207,14 +1207,18 @@ body[data-ds-dark-theme] .dshpp-page,
   border-radius: var(--dshpp-radius-ctl);
   line-height: 1.2;
 }
+/* 主操作（应用）：实心强调色 + on-accent 文字。
+   别写「背景 = --dshpp-fg、文字 = --dshpp-bg」这种反色写法：
+   深色下 fg 是近白，而 bg 解析成 transparent，结果是白底 + 透明字，按钮整个空掉。 */
 .dshpp-page .dshpp-btn.dshpp-btn-apply {
-  background: var(--dshpp-fg);
-  border-color: var(--dshpp-fg);
-  color: var(--dshpp-bg, #fff);
+  background: var(--dshpp-primary);
+  border-color: var(--dshpp-primary);
+  color: var(--dshpp-on-accent);
   font-weight: 560;
 }
 .dshpp-page .dshpp-btn.dshpp-btn-apply:not(:disabled):hover {
-  opacity: 0.88;
+  background: var(--dshpp-primary-hover);
+  border-color: var(--dshpp-primary-hover);
 }
 
 /* 健康度：主数字与四格 */
