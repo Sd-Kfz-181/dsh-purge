@@ -1,7 +1,7 @@
 # 兼容矩阵与宿主版本边界
 
 > 这份文件回答一个问题：**在当前这台宿主上，这个插件能做什么、不能做什么、哪些结论还没证据。**
-> 日常操作回 [AGENTS.md](../AGENTS.md)；排障回 [troubleshooting.md](troubleshooting.md)；原始适配记录在 [maintenance-archive.md](maintenance-archive.md)。
+> 日常操作回 [AGENTS.md](../AGENTS.md)；排障回 [troubleshooting.md](troubleshooting.md)。原始适配记录已随本 fork 的社区分发面移除，适配依据只保留在本文件与排障文档里。
 
 <a id="c-matrix"></a>
 
@@ -20,7 +20,7 @@
 | 0.2.2-rc.2 | `compatible` | 同上批次验证 |
 | 0.2.2-rc.1 | `compatible` | 仍未完整适配：六项旧补丁 #14/#17/#60/#62/#67/#74 保持原定义未修（见 [§2](#c-boundary)） |
 | 0.2.2-alpha.2 | `unknown` | manifest 未声明，不得写成 compatible |
-| 0.2.1-rc.5 | `compatible` | 作者声明，依据与局限见 [DSH Store 说明](DSH-STORE.md) |
+| 0.2.1-rc.5 | `compatible` | 作者声明；对应的 DSH Store 说明已随社区分发面移除，本 fork 不保留该文档 |
 | 0.2.1-rc.3 / rc.2 / rc.1 | `compatible` | 同批次验证 |
 | 0.2.1-rc.4 | `unknown` | manifest 未声明 |
 | 其它 0.2.x | 允许应用，但 `selfcheck` 标"未验证" | 先看 `diagnose`，别把"能写盘"当"已适配" |
@@ -34,7 +34,7 @@
 
 - **0.1.5、0.2.0**：低于声明下限 `0.2.1-rc.1`，本仓库没有这两个宿主的适配记录，按**未验证（unknown）**处理。不要凭"更老的宿主应该更简单"推断可用。
 - **0.2.1 系列**：`tool-subagent` 不再接受 `toolFilter`——旧 deny 清单要先转成原生子预设与父工具 `agentPreset` 引用（机制与停止条件见 [troubleshooting §13](troubleshooting.md#t-preset)）。rc.4 未声明；rc.1 / rc.2 / rc.3 / rc.5 已声明 `compatible`。
-- **0.2.2-rc.1**：仍未完整适配。六项旧补丁 #14/#17/#60/#62/#67/#74 保持原定义、尚未修复；原生消息回合契约测试通过，但回调缺少 messages 的异常仍应暴露，不可吞掉错误或丢弃输入。测试范围与未确认事项见 [诊断记录](maintenance-022-diagnostics.md)。
+- **0.2.2-rc.1**：仍未完整适配。六项旧补丁 #14/#17/#60/#62/#67/#74 保持原定义、尚未修复；原生消息回合契约测试通过，但回调缺少 messages 的异常仍应暴露，不可吞掉错误或丢弃输入。测试范围与未确认事项的原始诊断记录已随社区分发面移除。
 - **0.2.2-rc.2 / rc.3**：rc.3 是当前首部声明的主验证目标（见 [§1](#c-matrix)）。Windows 上的 rc.3 只做了部分验证——不要写成"Windows 全量通过"。
 - **0.2.2-alpha.2、rc.4**：`unknown`。`unknown` 不是"大概可以"，是"没有证据"。
 - **NEXT 宿主家族**：独立、未验证。包名识别或磁盘写入成功都不构成完整运行兼容证明；#102 的 NEXT 桌面发行版完整兼容仍未确认。
@@ -96,7 +96,7 @@
 - `unknown` 不等于可用：rc.4、alpha.2、premium、NEXT 家族、第三方桌面都属未验证。
 - 不适用（na）只指**该家族完全未安装**；已安装但组件缺失、YAML 损坏、读取失败都要继续排查。
 - #127 的 httpServer/webServer 契约问题未合入——不要自行加未经验证的服务别名，也不要把 HTTP 可连接当作消费者正常启动。
-- 受影响 Windows 4090 的 Defender 完整回滚阻断仍未解决（见 [发行范围](releases/1.6.70.md)）；不能把"维护者要求发布"说成问题已修复，也不关防护、不加白名单、不把组件测试说成完整通过。
+- 受影响 Windows 4090 的 Defender 完整回滚阻断仍未解决（原始发行范围记录已随社区分发面移除）；不能把"维护者要求发布"说成问题已修复，也不关防护、不加白名单、不把组件测试说成完整通过。
 - 磁盘已应用 ≠ 当前进程已加载；安装成功 ≠ 补丁生效；补丁生效 ≠ 模型行为达标。这三件事分别取证，不互相代替。
 
 ### 旧版权限改动的恢复

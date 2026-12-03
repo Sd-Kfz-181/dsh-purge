@@ -1,7 +1,7 @@
 # 故障排查（Purge Community）
 
 > 读法：先看 §0 的三阶段与总表，再按症状跳节。每节给「先跑什么 / 怎么判读 / 不要做什么」。
-> 日常操作回 [AGENTS.md](../AGENTS.md)；历史背景与原始 PR 约束在 [maintenance-archive.md](maintenance-archive.md)；宿主版本边界在 [compatibility.md](compatibility.md)。
+> 日常操作回 [AGENTS.md](../AGENTS.md)；宿主版本边界在 [compatibility.md](compatibility.md)。历史背景与原始 PR 约束的记录已随本 fork 的社区分发面移除。
 > 通用禁令：不改用户提示词 / 权限 / 代理 / 更新开关，不自动重启 DSH，不自动点「应用」，不上传配置、令牌、提示词或整份备份到公开 issue。
 
 <a id="t-symptom"></a>
