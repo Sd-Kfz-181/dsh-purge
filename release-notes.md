@@ -1,3 +1,11 @@
+# 1.8.2
+
+- **修复：深色模式下「提示词」页的开关看不清**。那一页的开关是裸 `input[type=checkbox][role=switch]`，选中态背景取 `--dshpp-accent`（= 宿主的 `--dsw-alias-brand-primary`）。宿主把这个 brand 定义成**单色**：浅色主题近黑、深色主题近白，于是深色下渲染成「白底 + 白滑块」，看起来就是一整块白、分不出开/关。
+- 改法照 `dsh-opencode-go` 的做法：给开关一套**显式的、随明暗切换的色板**，不再借 brand 色 —— `--dshpp-switch-on` / `--dshpp-switch-knob` / `--dshpp-switch-off`，浅色 `#2563eb`，`body[data-ds-dark-theme]` 下提亮为 `#4d6bfe`、关闭态用 `rgba(255,255,255,.28)`。
+- 提示词页改用状态页同一套 `.dshpp-track` / `.dshpp-knob`（修复前状态页的开关本来就正常，因为它的选中态走 `--pg-accent` 的固定蓝）。两个页面的开关现在外观与行为一致，也带 `role="switch"` / `aria-checked` 与键盘焦点样式。
+- 顺手删掉 native.css 里那段失效的 `input[role="switch"]` 伪元素开关样式，避免以后有人照着它再写一遍。
+- 验证：`npm run test:ui` PASS、`check:client` PASS（根与面板产物均重建）、`check:docs` ✓ 1.8.2。
+
 # 1.8.1
 
 - **修复：面板「注入与分层 → 启用注入」点了不生效**。`POST /dsh-purge/inject-config` 的 `mergeInjectConfig` 只写 `excludePresets` / `excludeSessions` / `layers`，把 `enabled` 排在白名单外；而面板开关写的正是 `enabled`、`GET` 又按 `enabled !== false` 呈现，于是每次点击都被后端丢回，界面永远弹回「开」。现在 `enabled` 是白名单字段，只接受真正的布尔值（`"false"` / `1` / `null` 这类伪布尔一律忽略，不会把总开关写坏）。
