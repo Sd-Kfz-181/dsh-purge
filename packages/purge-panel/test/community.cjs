@@ -321,11 +321,14 @@ win.confirm = () => true;
       button(label).props.onClick();
       await new Promise((r) => setTimeout(r, 15));
     });
+  // 本 fork 的开关是 button[role=switch]（track 样式），不是 label + input。
   const injection = () =>
     root
-      .findAllByType("label")
-      .find((x) => x.children.includes("启用注入"))
-      ?.findByType("input");
+      .findAllByType("button")
+      .find(
+        (x) => x.props?.role === "switch" && x.props?.["aria-label"] === "启用注入",
+      );
+  const isChecked = (node) => node?.props?.["aria-checked"] === "true";
   const before = writes.length;
   await click("提示词");
   assert.equal(injection(), undefined);
@@ -336,14 +339,15 @@ win.confirm = () => true;
   responses[cfg] = { ok: true, config: { enabled: false } };
   await click("重新读取注入设置");
   assert.equal(writes.length, before);
-  assert.equal(injection().props.checked, false);
+  assert.equal(isChecked(injection()), false);
   assert.equal(injection().props.disabled, false);
   for (const enabled of [true, false]) {
     responses[cfg] = { ok: true, config: { enabled } };
     await act(async () => {
-      await injection().props.onChange({ target: { checked: enabled } });
+      injection().props.onClick();
+      await new Promise((r) => setTimeout(r, 15));
     });
-    assert.equal(injection().props.checked, enabled);
+    assert.equal(isChecked(injection()), enabled);
     assert.equal(injection().props.disabled, false);
     assert.deepEqual(writes.at(-1), { path: cfg, body: { enabled } });
   }

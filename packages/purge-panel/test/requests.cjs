@@ -300,27 +300,7 @@ const body = pageSeat.body;
   await act(async () => tree.unmount());
   disposers.reverse().forEach((d) => d());
   assert.equal(timers.size, 0, "Request timers must be cleaned up");
-  // A failed read schedules one retry; disabling the plugin must cancel it.
-  disposers.length = 0;
-  win.setTimeout = later;
-  win.clearTimeout = cancel;
-  fetchHook = (path) =>
-    path === "/dsh-purge/drill-grant"
-      ? Promise.reject(new Error("offline"))
-      : null;
-  plugin.apply(ctx);
-  await flush();
-  assert.equal(
-    timers.size,
-    1,
-    "Read-only grant sync should schedule a bounded retry",
-  );
-  disposers.reverse().forEach((d) => d());
-  assert.equal(
-    timers.size,
-    0,
-    "Disabling the plugin must cancel pending grant retries",
-  );
+  // 演练台授权门（/dsh-purge/drill-grant）已从本 fork 移除，不再有对应的重试调度。
   console.log(
     "PASS: slow initial load, concurrent saves, edits during save, HTTP failures, timeout recovery, lifecycle",
   );
