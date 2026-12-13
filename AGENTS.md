@@ -1,7 +1,7 @@
 # AGENTS.md — 给 AI agent 的 Purge 使用说明书
 
 > 写给**在 DSH 里干活的 agent**，不是营销文档。
-> 当前版本：**1.10.1**（社区版 1.7.26 的精简 fork） · 适配 DSH Desktop **0.2.2-rc.5**（0.2.2-rc.1 / rc.2 / rc.3 / rc.4 与 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 同样通过）
+> 当前版本：**1.10.2**（社区版 1.7.33 的精简 fork） · 适配 DSH Desktop **0.3.0-rc.1**（0.2.2-rc.5 / rc.4 / rc.3 / rc.2 / rc.1 与 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 同样通过）
 > 版本号由 `npm run check:docs` 与 `package.json` 校验，发版必须同步；本文件是操作手册，不是变更日志。
 
 ---
@@ -18,7 +18,7 @@
 
 | 层 | 由谁提供 | 生效方式 | 你能怎么查 |
 | --- | --- | --- | --- |
-| **宿主补丁**（74 条） | 本插件写进 DSH 源码 | 点「应用」写入 → **退出重开**才加载 | `selfcheck` 看各层 `applied/required` |
+| **宿主补丁**（73 条） | 本插件写进 DSH 源码 | 点「应用」写入 → **退出重开**才加载 | `selfcheck` 看各层 `applied/required` |
 | **提示词注入** | 插件运行时（每步重贴） | `prompt-inject.md` 作为 `dsh-purge` section | 探针（§4）或 `selfcheck` 的「运行时提示词注入」 |
 | **破甲强化段** | 插件运行时 | 尾部 section（默认开） | `purge-community boost` |
 | **权限配置** | 宿主 profile 和会话自己的权限选择 | 1.7.24 起本插件不再改写沙箱/审批宿主补丁，边界完全由这条 profile 配置承担；不写就沿用宿主默认（`workspace-write` + `ask`） | `selfcheck` 的「当前 profile 的权限选择」；固定方法见 §12 与 [INSTALLATION](docs/INSTALLATION.md#pin-permission) |
@@ -28,7 +28,7 @@
 
 ## 2. 生命周期：装 → 应用 → 重开
 
-装（本 fork 用 `link:` 指向本地仓库）→ 点「应用」（解包 host / 写 74 条补丁 / 建快照）→ 退出并重开 DSH（**补丁只有重启后才被加载**）→ `selfcheck` 全绿 = 可以开工。
+装（本 fork 用 `link:` 指向本地仓库）→ 点「应用」（解包 host / 写 73 条补丁 / 建快照）→ 退出并重开 DSH（**补丁只有重启后才被加载**）→ `selfcheck` 全绿 = 可以开工。
 **什么时候要再点一次「应用」**：DSH 官方更新后（`app.asar` 会重新出现，旧补丁全部失效）、插件自身升级后、新装带工具面/预设的插件后、模型开始推脱或工具突然被追问审批时。
 「应用」是幂等的：不确定就点它，然后退出重开。安装、应用、加载是三个不同阶段——安装不自动应用或重启，应用会备份并写盘，当前进程不热重载这些模块。
 
@@ -85,7 +85,7 @@ purge-community probe new
 | `$DSH_HOME/prompt-inject.md` | **用户的注入正文**，插件只读不改（除非用户点保存） |
 **不变量**：`prompt-inject.md`、规则集、其他插件配置，任何时候都不该被「应用」或「回滚」覆盖。
 
-## 7. 补丁表：74 条，怎么读、怎么加
+## 7. 补丁表：73 条，怎么读、怎么加
 
 - 定义在 `lib/core.js` 的 `ALL_PATCHES`（`PATCHES` / `CODE_PATCHES` / `ENGINE_PATCHES` / `NEW_TOOL_PATCHES`）。
 - 每条 = `{id, name, layer, file, replacements:[{pattern, replace}], markers, optional?}`；`pattern` 是对宿主源码的**精确片段**（或正则），`markers` 用来判断"已应用"。
@@ -104,9 +104,9 @@ purge-community probe new
 
 | 组件 | 值 |
 | --- | --- |
-| 插件 | `dsh-purge-community` 1.10.1 |
-| 已验证宿主 | DSH Desktop 0.2.2-rc.5 / rc.4 / rc.3 / rc.2 / rc.1 / 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 |
-| 0.2.2-rc.3 | 官方 rc.3 隔离副本 74 条补丁（本分支已移除 14 条权限补丁）/ 二次应用幂等；真实 Host Loader 预设注册通过。Windows rc.3 未复测补丁。 |
+| 插件 | `dsh-purge-community` 1.10.2 |
+| 已验证宿主 | DSH Desktop 0.3.0-rc.1 / 0.2.2-rc.5 / rc.4 / rc.3 / rc.2 / rc.1 / 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 |
+| 0.2.2-rc.3 | 官方 rc.3 隔离副本 73 条补丁（本分支已移除 14 条权限补丁）/ 二次应用幂等；真实 Host Loader 预设注册通过。Windows rc.3 未复测补丁。 |
 | 其它宿主 | 允许应用，但 `selfcheck` 会标"未验证"；先看 `diagnose` |
 | Node | ≥18（桌面版自带运行时即可） |
 

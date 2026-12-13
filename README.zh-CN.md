@@ -4,9 +4,11 @@
 
 **让 AI 更专注地辅助你的学习与动手实验。**
 
-给 DeepSeek Harness 的自托管控件（俗称「破甲」插件）· 74 条宿主补丁 · 状态自检 · 左侧栏整页设置
+给 DeepSeek Harness 的自托管控件（俗称「破甲」插件）· 73 条宿主补丁 · 状态自检 · 左侧栏整页设置
 
-当前版本 **1.10.1** · 适配 **DSH Desktop 0.2.2-rc.5**（0.2.2-rc.1 / rc.2 / rc.3 / rc.4 / 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 同样通过）
+当前版本 **1.10.2** · 适配 **DSH Desktop 0.2.2-rc.5**（0.2.2-rc.1 / rc.2 / rc.3 / rc.4 / 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 同样通过）
+
+**宿主范围**　目前支持官方 Desktop 和 Web。TUI、headless 暂无独立适配，文件自检无法确认会话中的预设注册或重启目标。多 profile 环境请核对实际运行的 profile 和宿主目录。第三方客户端的外壳版本与内核版本要分别记录，内核相同也可能使用不同的更新器和插件面板。
 
 </div>
 
@@ -18,7 +20,7 @@
 
 | 保留 | 移除 |
 | --- | --- |
-| 宿主补丁 74 条、提示词注入与去身份、规则集、`unrestricted` 预设、备份 / 回滚 / 应用、面板与 `purge-community` CLI、远程更新检查 | 红队演练台（`lib/redteam`、`presets/redteam`、`skills/redteam`、演练台面板与授权门）、社区市场索引（`market/`）、GitHub Actions 工作流（`.github/`）、社区安装器（`scripts/install.*`）、上游发行史文档（`docs/releases/`、`docs/upstream/`） |
+| 宿主补丁 73 条、提示词注入与去身份、规则集、`unrestricted` 预设、备份 / 回滚 / 应用、面板与 `purge-community` CLI、远程更新检查 | 红队演练台（`lib/redteam`、`presets/redteam`、`skills/redteam`、演练台面板与授权门）、社区市场索引（`market/`）、GitHub Actions 工作流（`.github/`）、社区安装器（`scripts/install.*`）、上游发行史文档（`docs/releases/`、`docs/upstream/`） |
 
 被移除的部分没有留在代码里做「隐藏开关」：相关模块、路由、locale 文案、面板页签与测试一并删除，`client.js` 由面板源码重新构建（699 KB → 308 KB）。
 
@@ -103,8 +105,8 @@ git merge upstream/master                  # 冲突集中在被删模块时，�
 
 | 组件 | 值 |
 | --- | --- |
-| 插件 | `dsh-purge-community` 1.10.1 |
-| 已验证宿主 | DSH 0.2.2-rc.5（本机）、0.2.2-rc.1 / rc.2 / rc.3 / rc.4、0.2.1-rc.1 / rc.2 / rc.3 / rc.5 |
+| 插件 | `dsh-purge-community` 1.10.2 |
+| 已验证宿主 | DSH 0.3.0-rc.1（本机）、0.2.2-rc.5 / rc.1 / rc.2 / rc.3 / rc.4、0.2.1-rc.1 / rc.2 / rc.3 / rc.5 |
 | 清单声明 | `dsh.compatibility.dsh = ">=0.2.1-rc.1 <0.3.0"` |
 | Node | ≥18（桌面版自带运行时即可） |
 | 宿主升级后 | 点「应用」→ 退出重开 → `purge-community selfcheck` 看是否全绿 |

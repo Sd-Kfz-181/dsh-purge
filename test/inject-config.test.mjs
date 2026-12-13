@@ -23,6 +23,9 @@ test('mergeInjectConfig：enabled 可写（面板「启用注入」开关），�
   const current = { enabled: true };
   const next = mergeInjectConfig(current, { enabled: false, postPrompt: 'hacked', evil: 1 });
   assert.equal(next.enabled, false, 'enabled 是白名单字段，开关必须真的落地');
+  assert.equal(mergeInjectConfig(next, {enabled:'true'}).enabled, false);
+  assert.equal(mergeInjectConfig(next, {enabled:true}).enabled, true);
+  assert.deepEqual(describeInjectConfig(next).layersActive, {main:false,boost:false,protocol:false});
   assert.equal(next.postPrompt, undefined, 'postPrompt 不在白名单内');
   assert.equal(next.evil, undefined);
 });
