@@ -1,7 +1,7 @@
 # AGENTS.md — 给 AI agent 的 Purge 使用说明书
 
 > 写给**在 DSH 里干活的 agent**，不是营销文档。
-> 当前版本：**1.10.2**（社区版 1.8.12 的精简 fork） · 适配 DSH Desktop **0.3.0-rc.3**（0.3.0-rc.2 / rc.1 与 0.2.2 / 0.2.1 历史版本见兼容矩阵）
+> 当前版本：**1.10.3**（社区版 1.8.12 的精简 fork） · 适配 DSH Desktop **0.3.0-rc.3**（0.3.0-rc.2 / rc.1 与 0.2.2 / 0.2.1 历史版本见兼容矩阵）
 > 版本号由 `npm run check:docs` 与 `package.json` 校验，发版必须同步；本文件是操作手册，不是变更日志。
 
 ---
@@ -104,7 +104,7 @@ purge-community probe new
 
 | 组件 | 值 |
 | --- | --- |
-| 插件 | `dsh-purge-community` 1.10.2 |
+| 插件 | `dsh-purge-community` 1.10.3 |
 | 已验证宿主 | DSH Desktop 0.3.0-rc.3 / 0.3.0-rc.2 / 0.3.0-rc.1 / 0.2.2-rc.5 / rc.4 / rc.3 / rc.2 / rc.1 / 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 |
 | 0.3.0-rc.3 | 上游 1.8.10 起适配：官方 macOS arm64 与 Windows x64 stable/develop 签名包解包、文件替换拒绝、补丁应用、重复应用与还原；npm Web 验证面板开关、重载与设置保留。 |
 | 0.2.2-rc.3 | 官方 rc.3 隔离副本 73 条补丁（本分支已移除 14 条权限补丁）/ 二次应用幂等；真实 Host Loader 预设注册通过。Windows rc.3 未复测补丁。 |
